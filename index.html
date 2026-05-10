@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار تاريخ المملكة التفاعلي | 60 سؤال</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        oled: '#000000',
+                        darkgray: '#121212',
+                        saudigreen: '#006C35',
+                        gold: '#D4AF37'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: theme('colors.oled'); color: white; }
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for a premium look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #121212; }
+        ::-webkit-scrollbar-thumb { background: #006C35; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+        /* Focus ring for accessibility */
+        *:focus-visible { outline: 3px solid #D4AF37; outline-offset: 2px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-saudigreen selection:text-white">
+
+    <!-- ARIA Live Region for Screen Readers -->
+    <div id="sr-announcer" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+    <header class="bg-darkgray border-b border-gray-800 p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-gold">تاريخ المملكة عبر العصور</h1>
+            <div id="score-display" class="hidden text-lg font-bold text-gray-300" aria-live="polite">
+                النتيجة: <span id="current-score" class="text-white">0</span> / 60
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div id="progress-container" class="hidden w-full bg-gray-800 h-1.5 mt-4 rounded-full overflow-hidden" aria-hidden="true">
+            <div id="progress-bar" class="bg-saudigreen h-full transition-all duration-300 ease-out" style="width: 0%"></div>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-4xl flex items-center justify-center">
+        
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="text-center w-full fade-in">
+            <div class="inline-block p-4 rounded-full bg-darkgray mb-6 border border-gray-800 shadow-lg shadow-saudigreen/20">
+                <svg class="w-16 h-16 text-saudigreen" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            </div>
+            <h2 class="text-3xl md:text-5xl font-bold mb-4 text-white">اختبار المراجعة الشاملة</h2>
+            <p class="text-gray-400 text-lg md:text-xl mb-8 max-w-2xl mx-auto leading-relaxed">
+                السلام عليكم هذه أسئلة من إنشائي أنا الطالبة أصايل ناصر المري لمقرر تاريخ المملكة عبر العصور. بحسب تأشير الدكتورة رحاب العتيبي للمحاضرات من التاسعة إلى السابعة عشر.
+            </p>
+            <button onclick="startQuiz()" class="bg-saudigreen hover:bg-green-700 text-white font-bold py-4 px-10 rounded-full text-xl transition-all transform hover:scale-105 shadow-[0_0_15px_rgba(0,108,53,0.5)] focus:ring-4 focus:ring-gold" aria-label="ابدأ الاختبار الآن">
+                بدء الاختبار
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden w-full fade-in" role="region" aria-labelledby="question-text">
+            <div class="bg-darkgray border border-gray-800 rounded-3xl p-6 md:p-10 shadow-2xl relative">
+                <div class="absolute top-0 right-0 bg-gold text-oled font-bold py-1 px-4 rounded-bl-2xl rounded-tr-3xl text-sm" aria-hidden="true">
+                    سؤال <span id="q-current">1</span> من 60
+                </div>
+                
+                <h3 id="question-text" class="text-2xl md:text-3xl font-bold mb-8 mt-4 leading-tight"></h3>
+                
+                <div id="options-container" class="space-y-4" role="radiogroup" aria-label="خيارات الإجابة">
+                    <!-- Options injected via JS -->
+                </div>
+
+                <div id="feedback-container" class="hidden mt-6 p-4 rounded-xl text-lg font-bold flex items-center justify-between" aria-live="polite">
+                    <span id="feedback-message"></span>
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden bg-white text-oled px-6 py-2 rounded-lg hover:bg-gray-200 transition-colors focus:ring-2 focus:ring-black">التالي &#8592;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden text-center w-full fade-in">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 text-gold">انتهى الاختبار!</h2>
+            <div class="bg-darkgray border border-gray-800 rounded-3xl p-8 max-w-lg mx-auto mb-8 shadow-lg shadow-saudigreen/10">
+                <p class="text-2xl text-gray-300 mb-2">نتيجتك النهائية</p>
+                <p class="text-6xl font-extrabold text-white mb-4"><span id="final-score" class="text-saudigreen"></span> <span class="text-3xl text-gray-500">/ 60</span></p>
+                <p id="result-message" class="text-xl font-medium"></p>
+            </div>
+            <button onclick="location.reload()" class="bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded-full transition-colors border border-gray-600 focus:ring-2 focus:ring-gold">
+                إعادة الاختبار
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        const questions = [
+            // محاضرة 9
+            { q: "نهاية الدولة السعودية الأولى مرت بـ 3 حملات خرجت من:", options: ["الشام", "اليمن", "العراق", "مصر"], answer: 3 },
+            { q: "من عوامل سعي العثمانيين لإسقاط الدولة السعودية الأولى سيطرتها على:", options: ["الرياض", "الحجاز والحرمين", "عمان", "القصيم"], answer: 1 },
+            { q: "كلف السلطان العثماني والي العراق بإرسال حملات، فكانت الحملة الأولى بقيادة:", options: ["إبراهيم باشا", "ثويني (رئيس المنتفق)", "طوسون", "علي كيخيا"], answer: 1 },
+            { q: "ما هو موقف والي الشام عندما طلب منه السلطان الزحف نحو الدرعية؟", options: ["تخاذل ورفض ولم يرسل قوات", "أرسل جيشاً ضخماً", "انتصر على السعوديين", "تحالف مع والي العراق"], answer: 0 },
+            { q: "بماذا تحجج محمد علي باشا في البداية لرفض قتال الدولة السعودية؟", options: ["تدهور الاقتصاد وتمرد المماليك", "مرضه الشديد", "انشغاله بحرب في الشام", "ضعف جيشه"], answer: 0 },
+            { q: "معركة وادي الصفراء كانت بقيادة الأمير عبدالله بن سعود ضد طوسون، وانتهت بـ:", options: ["انتصار طوسون", "صلح بين الطرفين", "هزيمة طوسون", "انسحاب الجيش السعودي"], answer: 2 },
+            { q: "ما هي خطة سير حملة طوسون باشا؟", options: ["الرياض > القصيم > الدرعية", "المدينة > جدة > مكة", "مكة > الطائف > عسير", "ينبع > الحناكية > الرس"], answer: 1 },
+            { q: "من قاد الجيش السعودي في معركة الحناكية؟", options: ["الإمام عبدالعزيز بن محمد", "الأمير سعود الكبير", "الأمير عبدالله بن سعود", "الأمير تركي بن عبدالله"], answer: 1 },
+            { q: "المعركة التي انتصر فيها محمد علي باشا بعد وفاة الإمام سعود وخلل الجيش السعودي هي:", options: ["بسل", "تربة", "وادي الصفراء", "الدرعية"], answer: 0 },
+            { q: "من هو قائد الحملة الثالثة التي أسقطت الدرعية؟", options: ["طوسون باشا", "خورشيد باشا", "إبراهيم باشا", "علي كيخيا"], answer: 2 },
+            { q: "في أي عام هجري تم الاتفاق بين إبراهيم باشا والإمام عبدالله بن سعود (سقوط الدرعية)؟", options: ["1226 هـ", "1233 هـ", "1240 هـ", "1250 هـ"], answer: 1 },
+            { q: "من شروط الاستسلام تسليم الدرعية وسفر الإمام عبدالله إلى:", options: ["مصر ومنها للآستانة", "الحجاز", "الكويت", "الشام"], answer: 0 },
+            // محاضرة 10
+            { q: "كانت إدارة الدولة السعودية الأولى في البداية تتم بالتنسيق التام مع:", options: ["والي العراق", "الشيخ محمد بن عبدالوهاب", "أمراء القبائل", "أشراف مكة"], answer: 1 },
+            { q: "لما كانت الدرعية إمارة صغيرة لُقب حاكمها بـ (أمير)، ولما اتسعت الدولة لُقب بـ:", options: ["ملك", "سلطان", "خليفة", "إمام"], answer: 3 },
+            { q: "كيف كان ينتقل الحكم في الدولة السعودية الأولى؟", options: ["بالشورى والانتخاب", "لأكبر الإخوة", "من الأب إلى أكبر أبنائه بولاية عهد", "بتعيين من السلطان العثماني"], answer: 2 },
+            { q: "من واجبات أمراء المناطق في الدولة السعودية الأولى:", options: ["مساعدة عمال الزكاة على جبايتها", "سك العملة", "توقيع المعاهدات الخارجية", "تعيين القضاة"], answer: 0 },
+            { q: "هل عين قادة الدرعية أمراء مناطق من أفراد الأسرة السعودية (آل سعود)؟", options: ["نعم، في كل المناطق", "نعم، في المناطق الكبيرة فقط", "لا، لم يعينوا من أفراد أسرتهم", "نعم، في الأحساء فقط"], answer: 2 },
+            { q: "ما هو النظام العسكري المتبع في الدولة السعودية الأولى؟", options: ["جيش دائم ومحترف", "مرتزقة أجانب", "قوات محاربة بطريقة إلزامية وتطوعية (لا يوجد جيش دائم)", "ميليشيات قبلية مستقلة"], answer: 2 },
+            { q: "النفير المعمول به في الدولة السعودية الأولى هو:", options: ["النفير التركي", "النفير الإسلامي", "نظام التجنيد الإجباري الحديث", "نظام القرعة"], answer: 1 },
+            { q: "أي أمير (إمام) شهدت الدولة السعودية الأولى في عهده غنى كبيراً في الأموال؟", options: ["محمد بن سعود", "تركي بن عبدالله", "عبدالعزيز بن محمد", "سعود بن عبدالعزيز"], answer: 3 },
+            { q: "كان التعليم في الدرجة الأولى مركزاً على:", options: ["الرياضيات والفلك", "العلوم الشرعية والتوحيد", "الفلسفة والمنطق", "الأدب والشعر"], answer: 1 },
+            { q: "بالنسبة للنهضة الأدبية في الدولة السعودية الأولى:", options: ["تفوق الشعر على الفقه", "لم تحدث نهضة أدبية تضاهي النهضة العلمية الشرعية", "ازدهر النثر بشكل كبير", "كان هناك اهتمام بالغ بالمسرح"], answer: 1 },
+            // محاضرة 11
+            { q: "من الإجراءات التي اتخذها إبراهيم باشا للحيلولة دون عودة الوحدة مجدداً:", options: ["فرض ضرائب باهظة", "هدم مباني الدرعية وأسوارها", "تأسيس مدارس تركية", "بناء قلاع عثمانية"], answer: 1 },
+            { q: "تمت المحاولة الأولى لاسترداد الحكم عام 1234 هـ على يد:", options: ["مشاري بن سعود", "تركي بن عبدالله", "محمد بن مشاري بن معمر", "عبدالله بن ثنيان"], answer: 2 },
+            { q: "ما هي صلة القرابة بين محمد بن مشاري بن معمر وآل سعود؟", options: ["أعمامه", "أخواله", "أنسابه", "لا توجد قرابة"], answer: 1 },
+            { q: "المحاولة الثانية 1236 هـ كانت على يد:", options: ["تركي بن عبدالله", "مشاري بن سعود الكبير", "فيصل بن تركي", "عبدالله بن فيصل"], answer: 1 },
+            { q: "من الذي خدع مشاري بن سعود وقبض عليه وسلمه للقوات التركية؟", options: ["خورشيد باشا", "محمد بن مشاري بن معمر", "ابن رشيد", "إبراهيم باشا"], answer: 1 },
+            { q: "مؤسس الدولة السعودية الثانية والمحاولة الثالثة 1238 هـ هو الإمام:", options: ["فيصل بن تركي", "عبدالرحمن بن فيصل", "تركي بن عبدالله", "سعود بن فيصل"], answer: 2 },
+            { q: "لماذا اتخذ الإمام تركي (الرياض) مقراً لحكمه بدلاً من الدرعية؟", options: ["لموقعها الاستراتيجي التجاري", "لأن مباني الدرعية مهدمة ونخيلها احترقت", "لقربها من الأحساء", "بناءً على طلب الأهالي"], answer: 1 },
+            { q: "نجح الإمام تركي في ضم الأحساء بعد انتصاره على بني خالد في معركة:", options: ["السبية 1245 هـ", "بسل", "جودة", "المليداء"], answer: 0 },
+            { q: "حملة خورشيد باشا عام 1254 هـ أسفرت عن أسر الإمام فيصل وتعيين من حاكماً على نجد؟", options: ["سالم بن سبهان", "محمد بن رشيد", "عبدالله بن ثنيان", "خالد بن سعود"], answer: 3 },
+            { q: "انتهز فرصة خروج خالد بن سعود من الرياض وسيطر عليها، وحكم لعامين فقط:", options: ["عبدالرحمن بن فيصل", "عبدالله بن ثنيان", "تركي بن عبدالله", "محمد بن مشاري"], answer: 1 },
+            // محاضرة 12
+            { q: "متى خرج الإمام فيصل بن تركي من السجن في مصر عائداً إلى نجد (الفترة الثانية)؟", options: ["1240 هـ", "1250 هـ", "1259 هـ", "1282 هـ"], answer: 2 },
+            { q: "في عهد الإمام فيصل بن تركي، تولى زعامة قبيلة العجمان:", options: ["فيصل الدويش", "راكان بن فلاح بن حثلين", "حسن بن مهنا", "زامل بن سليم"], answer: 1 },
+            { q: "في عهد الإمام فيصل، مشكلة أي منطقة كانت أكثر تعقيداً من مشكلة العجمان؟", options: ["عسير", "الأحساء", "جبل شمر", "القصيم"], answer: 3 },
+            { q: "استقرت الأمور للإمام فيصل وظل يحكم دولة يسودها النظام حتى وفاته عام:", options: ["1260 هـ", "1282 هـ", "1290 هـ", "1300 هـ"], answer: 1 },
+            { q: "موقف الإمام فيصل بن تركي من العثمانيين لتجنب الصدام الذي أسقط الدولة الأولى:", options: ["حاربهم في العراق", "اعترف بالسيادة العثمانية الاسمية ودفع مبلغاً سنوياً", "قطع العلاقات تماماً", "تحالف مع بريطانيا ضدهم"], answer: 1 },
+            { q: "نجح الإمام فيصل بن تركي في مد نفوذه إلى بعض جهات:", options: ["اليمن", "الشام", "عمان", "مصر"], answer: 2 },
+            // محاضرة 13
+            { q: "معركة المعتلى عام 1283 هـ انتصر فيها جيش الإمام:", options: ["سعود بن فيصل", "عبدالله بن فيصل", "عبدالرحمن بن فيصل", "تركي بن عبدالله"], answer: 1 },
+            { q: "معركة جودة 1287 هـ انتصر فيها:", options: ["سعود بن فيصل وسيطر على شرق البلاد", "عبدالله بن فيصل", "محمد بن رشيد", "القوات العثمانية"], answer: 0 },
+            { q: "من هو الإمام الذي ولى عبدالله بن رشيد إمارة جبل شمر كمكافأة له؟", options: ["تركي بن عبدالله (فيصل أكدها لاحقاً)", "سعود الكبير", "عبدالرحمن بن فيصل", "عبدالله بن ثنيان"], answer: 0 },
+            { q: "معركة أم العصافير 1299 هـ كانت بين الإمام عبدالله ومحمد بن رشيد، وانتهت بـ:", options: ["انتصار الإمام عبدالله", "صلح", "انتصار ابن رشيد", "تدخل العثمانيين"], answer: 2 },
+            { q: "من الذي أخرج الإمام عبدالله بن فيصل من السجن وعين سالم بن سبهان أميراً على الرياض؟", options: ["ابن صباح", "والي الأحساء", "أبناء سعود بن فيصل", "محمد بن رشيد"], answer: 3 },
+            { q: "معركة المليداء عام 1308 هـ انتصر فيها ابن رشيد على:", options: ["أهل القصيم (آل مهنا وآل سليم)", "العجمان", "الإمام عبدالرحمن", "الأشراف"], answer: 0 },
+            { q: "تقابل ابن رشيد مع الإمام عبدالرحمن بن فيصل عام 1309 هـ في معركة انتهت بهزيمة الإمام، وهي معركة:", options: ["حريملاء", "السبلة", "الصريف", "تربة"], answer: 0 },
+            { q: "في أي عام سقطت الدولة السعودية الثانية؟", options: ["1282 هـ", "1299 هـ", "1309 هـ", "1319 هـ"], answer: 2 },
+            { q: "ما هو السبب الرئيسي والمباشر لسقوط الدولة السعودية الثانية؟", options: ["الغزو البريطاني", "قوات الأتراك", "الحروب الأهلية والنزاع الأسري", "الجفاف والمجاعة"], answer: 2 },
+            { q: "من ميزات الدولة السعودية الثانية أن نفوذها لم يمتد مطلقاً إلى:", options: ["الأحساء", "القصيم", "عمان", "الحجاز"], answer: 3 },
+            // محاضرة 14
+            { q: "ولد الملك عبدالعزيز بن عبدالرحمن في الرياض سنة:", options: ["1280 هـ", "1297 هـ", "1309 هـ", "1319 هـ"], answer: 1 },
+            { q: "أول مشاركة سياسية للملك عبدالعزيز كانت مع عمه محمد بن فيصل للتفاوض مع:", options: ["الأشراف", "الأتراك", "محمد بن رشيد لفك حصار الرياض 1308 هـ", "البريطانيين"], answer: 2 },
+            { q: "بعد خروج الإمام عبدالرحمن من نجد، مكث في ضيافة الشيخ مبارك الصباح في:", options: ["قطر", "البحرين", "الكويت", "عمان"], answer: 2 },
+            { q: "حدثت معركة الصريف عام 1318 هـ بين ابن رشيد و:", options: ["الشيخ مبارك الصباح", "الأتراك", "الإمام عبدالرحمن", "العجمان"], answer: 0 },
+            { q: "نجح الملك عبدالعزيز في استرداد الرياض عام:", options: ["1315 هـ", "1319 هـ", "1324 هـ", "1331 هـ"], answer: 1 },
+            { q: "كانت آخر معارك عبدالعزيز بن متعب الرشيد وقتل فيها عام 1324 هـ هي معركة:", options: ["الشنانة", "البكيرية", "روضة المهنا", "السبلة"], answer: 2 },
+            { q: "استرد الملك عبدالعزيز الأحساء وأخرج الحامية العثمانية منها عام:", options: ["1319 هـ", "1324 هـ", "1331 هـ", "1344 هـ"], answer: 2 },
+            { q: "أرسل الملك عبدالعزيز ابنه فيصل لإخماد تمرد في عسير وتهامة كان بقيادة:", options: ["الإدريسي", "حسن بن عايض", "يحيى حميد الدين", "الشريف علي"], answer: 1 },
+            // محاضرة 15
+            { q: "من هو المعتمد البريطاني في الكويت الذي كلف بالاتصال والتفاوض مع الملك عبدالعزيز؟", options: ["لورنس العرب", "مستر شكسبير", "ونستون تشرشل", "مكماهون"], answer: 1 },
+            { q: "وقعت معاهدة دارين (القطيف) بين الملك عبدالعزيز وبريطانيا عام:", options: ["1334 هـ", "1344 هـ", "1351 هـ", "1373 هـ"], answer: 0 },
+            { q: "مثل الحكومة البريطانية في توقيع معاهدة دارين 1334 هـ:", options: ["السير بيرسي كوكس", "مستر شكسبير", "مكماهون", "تشرشل"], answer: 0 },
+            { q: "الكيان الوحيد في الجزيرة العربية الذي لم يوقع معاهدة مع بريطانيا وظل موالياً للعثمانيين هو:", options: ["آل صباح", "الأشراف", "آل رشيد", "الأدارسة"], answer: 2 },
+            // محاضرة 16
+            { q: "المراسلات التي جرت بين بريطانيا والشريف حسين بن علي عرفت باسم:", options: ["مراسلات سايكس بيكو", "مراسلات دارين", "مراسلات حسين مكماهون", "وعد بلفور"], answer: 2 },
+            { q: "المعركة التي حدثت عام 1337 هـ وانتصر فيها الملك عبدالعزيز على قوات الأشراف:", options: ["حجلا", "السبلة", "تربة", "الصريف"], answer: 2 },
+            { q: "أجبر أعيان الحجاز الشريف حسين على التنازل عن الحكم لابنه:", options: ["عبدالله", "علي", "فيصل", "زيد"], answer: 1 },
+            { q: "انتهى حكم الأشراف على الحجاز بتوقيع اتفاقية تسليم جدة للملك عبدالعزيز عام:", options: ["1331 هـ", "1337 هـ", "1344 هـ", "1351 هـ"], answer: 2 },
+            { q: "الجمعية التي روجت إشاعات كاذبة عن هدم الملك عبدالعزيز للآثار في الحرمين هي:", options: ["جمعية الاتحاد والترقي", "جمعية خدام الحرمين الهندية", "الجمعية العربية الفتاة", "جمعية الهلال الأحمر"], answer: 1 },
+            { q: "تم توحيد أجزاء الدولة باسم (المملكة العربية السعودية) عام:", options: ["1319 هـ", "1334 هـ", "1344 هـ", "1351 هـ (1932 م)"], answer: 3 },
+            { q: "توفي الملك عبدالعزيز -رحمه الله- في الطائف عام:", options: ["1351 هـ", "1360 هـ", "1373 هـ", "1390 هـ"], answer: 2 },
+            // محاضرة 17
+            { q: "ما هو المشروع الذي أطلقه الملك عبدالعزيز لإنهاء التنقل المستمر والغزوات لدى البدو؟", options: ["مشروع توطين البادية (الهجر)", "مشروع سكة الحديد", "تأسيس المدارس النظامية", "حفر الآبار الارتوازية"], answer: 0 },
+            { q: "أول (هجرة) تم اختيارها وتأسيسها لتوطين البادية هي:", options: ["الغطغط", "الأرطاوية", "دخنـة", "مبايض"], answer: 1 },
+            { q: "من زعماء قبيلة مطير الذين استقروا في الأرطاوية وانضموا للإخوان:", options: ["راكان بن حثلين", "فيصل الدويش", "زامل بن سليم", "سالم بن سبهان"], answer: 1 },
+            { q: "انقلب بعض قادة (الإخوان) على الملك عبدالعزيز، فواجههم وانتصر عليهم عام 1347 هـ في معركة:", options: ["تربة", "الرغامة", "السبلة", "بسل"], answer: 2 },
+            { q: "من إصلاحات الملك عبدالعزيز في الحجاز لمنع استغلال الحجاج والقوافل:", options: ["إنشاء سكة حديد الحجاز", "توزيع الأراضي مجاناً", "منع الخوة وحظر الغزو والضرائب غير الشرعية", "طرد جميع الأجانب"], answer: 2 }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        const totalQuestions = questions.length;
+
+        // Elements
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const qCurrent = document.getElementById('q-current');
+        const scoreDisplay = document.getElementById('score-display');
+        const currentScoreSpan = document.getElementById('current-score');
+        const feedbackContainer = document.getElementById('feedback-container');
+        const feedbackMessage = document.getElementById('feedback-message');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const progressContainer = document.getElementById('progress-container');
+        const srAnnouncer = document.getElementById('sr-announcer');
+
+        function announceToSR(message) {
+            srAnnouncer.textContent = message;
+        }
+
+        function startQuiz() {
+            welcomeScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            scoreDisplay.classList.remove('hidden');
+            progressContainer.classList.remove('hidden');
+            loadQuestion();
+            announceToSR("بدأ الاختبار. السؤال الأول.");
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestionIndex];
+            qCurrent.textContent = currentQuestionIndex + 1;
+            questionText.textContent = q.q;
+            
+            // Update Progress
+            const progress = ((currentQuestionIndex) / totalQuestions) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            optionsContainer.innerHTML = '';
+            feedbackContainer.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-right p-4 rounded-xl border border-gray-700 bg-gray-900 hover:bg-gray-800 transition-colors focus:ring-2 focus:ring-gold outline-none flex items-center group';
+                btn.setAttribute('role', 'radio');
+                btn.setAttribute('aria-checked', 'false');
+                btn.onclick = () => checkAnswer(index, btn);
+                
+                // Add a visual indicator circle
+                btn.innerHTML = `
+                    <div class="w-5 h-5 rounded-full border-2 border-gray-500 ml-4 group-hover:border-gold flex-shrink-0 transition-colors"></div>
+                    <span class="text-lg">${opt}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+            
+            // Set focus to the first option for keyboard users
+            if(currentQuestionIndex > 0) {
+                setTimeout(() => {
+                    optionsContainer.firstChild.focus();
+                }, 100);
+            }
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            // Disable all buttons
+            const buttons = optionsContainer.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.disabled = true;
+                b.classList.remove('hover:bg-gray-800');
+                b.classList.add('cursor-default');
+            });
+
+            const correctIndex = questions[currentQuestionIndex].answer;
+            feedbackContainer.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+
+            if (selectedIndex === correctIndex) {
+                score++;
+                currentScoreSpan.textContent = score;
+                // Style correct button
+                btnElement.classList.remove('bg-gray-900', 'border-gray-700');
+                btnElement.classList.add('bg-saudigreen', 'bg-opacity-20', 'border-saudigreen');
+                btnElement.querySelector('div').classList.replace('border-gray-500', 'border-saudigreen');
+                btnElement.querySelector('div').classList.add('bg-saudigreen');
+                
+                feedbackContainer.classList.add('bg-saudigreen', 'bg-opacity-20', 'text-green-400');
+                feedbackContainer.classList.remove('bg-red-900', 'text-red-400');
+                feedbackMessage.innerHTML = '✅ كفو والله! إجابة صحيحة.';
+                announceToSR('إجابة صحيحة. اضغط زر التالي.');
+            } else {
+                // Style wrong button
+                btnElement.classList.remove('bg-gray-900', 'border-gray-700');
+                btnElement.classList.add('bg-red-900', 'bg-opacity-40', 'border-red-500');
+                btnElement.querySelector('div').classList.replace('border-gray-500', 'border-red-500');
+                btnElement.querySelector('div').classList.add('bg-red-500');
+
+                // Highlight correct button
+                const correctBtn = buttons[correctIndex];
+                correctBtn.classList.remove('bg-gray-900', 'border-gray-700');
+                correctBtn.classList.add('border-saudigreen', 'text-green-400');
+                correctBtn.querySelector('div').classList.replace('border-gray-500', 'border-saudigreen');
+
+                feedbackContainer.classList.add('bg-red-900', 'bg-opacity-20', 'text-red-400');
+                feedbackContainer.classList.remove('bg-saudigreen', 'text-green-400');
+                feedbackMessage.innerHTML = `❌ خطأ. الإجابة الصحيحة هي: <strong>${questions[currentQuestionIndex].options[correctIndex]}</strong>`;
+                announceToSR(`إجابة خاطئة. الإجابة الصحيحة هي ${questions[currentQuestionIndex].options[correctIndex]}. اضغط زر التالي.`);
+            }
+            
+            btnElement.setAttribute('aria-checked', 'true');
+            nextBtn.focus();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < totalQuestions) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            scoreDisplay.classList.add('hidden');
+            progressContainer.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            const resultMsg = document.getElementById('result-message');
+            
+            let message = "";
+            if (score === 60) message = "ما شاء الله تبارك الله! فل مارك، أنت أسطورة التاريخ! 🥇";
+            else if (score >= 50) message = "بطل ومبدع! نتيجتك ترفع الراس. 🥈";
+            else if (score >= 40) message = "ممتاز، لكن يبي لك مراجعة بسيطة وتصير الأول. 🥉";
+            else if (score >= 30) message = "نجاح جيد، أنصحك تراجع المحاضرات مرة ثانية للتميز. 👍";
+            else message = "لا تيأس! التاريخ يبيله قراءة بتركيز، جرب مرة ثانية. 💪";
+            
+            resultMsg.textContent = message;
+            announceToSR(`انتهى الاختبار. نتيجتك هي ${score} من 60. ${message}`);
+            
+            // Full progress
+            progressBar.style.width = '100%';
+        }
+    </script>
+</body>
+</html>
